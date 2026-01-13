@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h3>Add Course</h3>
+
+    <form action="courses/new" method="post">
+      <label>
+        Course Title:
+        <input name="title" type="text" placeholder="course title" required />
+      </label>
+      <label>
+        Description:
+        <input
+          name="description"
+          type="text"
+          placeholder="Description"
+          required
+        />
+      </label>
+      <label>
+        Price:
+        <input name="price" type="number" placeholder="Price" required />
+      </label>
+      <label>
+        Instructor:
+        <select name="instructor" id="">
+          <% instructors.forEach(instructor => { %>
+          <option value="<%= instructor._id %>"><%= instructor.name %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <button>Add</button>
+    </form>
+
+    <hr />
+
+    <h3>Courses</h3>
+    <% courses.forEach((course) => {%>
+    <p>Course Title: <%= course.title%></p>
+    <p>Description: <%=course.description%></p>
+    <p>Price: <%=course.price %></p>
+    <p>
+      Instructor: <%= course.instructor.name%> - Years of Experience:
+      <%=course.instructor.yearsOfExperience%>
+    </p>
+
+    <form action="courses/new-review/<%= course._id%>" method="post">
+      <label>
+        Student Name:
+        <input
+          name="studentName"
+          type="text"
+          placeholder="Student Name"
+          required
+        />
+      </label>
+      <label>
+        Raiting:
+        <input name="raiting" type="number" placeholder="1-5" required />
+      </label>
+      <button>Add Review</button>
+    </form>
+
+    <h3>Reviews</h3>
+
+    <ul>
+      <%course.reviews.forEach((review) => {%>
+      <li>
+        Studen Name: <%=review.studentName%> - Raiting: <%=review.raiting%>
+      </li>
+      <%})%>
+    </ul>
+    <hr />
+    <%})%>
+  </body>
+</html>
